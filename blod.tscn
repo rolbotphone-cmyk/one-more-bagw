@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://luaerwooion1"]
+
+[ext_resource type="Texture2D" uid="uid://bby6jsamcokk0" path="res://blooooooood.png" id="1_vnfpl"]
+
+[node name="Sprite3D" type="Sprite3D" unique_id=1040986770]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+texture = ExtResource("1_vnfpl")

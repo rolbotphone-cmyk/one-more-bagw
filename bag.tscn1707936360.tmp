@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://b4e1srfm5l2gb"]
+
+[ext_resource type="Script" uid="uid://cps1q7w8kkxhe" path="res://bag.gd" id="1_u3xkn"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_s1fef"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_s1fef"]
+
+[node name="Area3D" type="Area3D" unique_id=334121199]
+collision_layer = 2
+collision_mask = 2
+script = ExtResource("1_u3xkn")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1013376824]
+shape = SubResource("BoxShape3D_s1fef")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=256341248]
+mesh = SubResource("BoxMesh_s1fef")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]

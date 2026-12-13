@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://bbj0mswp4m1g0"]
+
+[ext_resource type="PackedScene" uid="uid://cg6a241u2hrp5" path="res://HOUSE.glb" id="1_hfkix"]
+[ext_resource type="Script" uid="uid://opg5eum8suf0" path="res://house.gd" id="1_metfq"]
+[ext_resource type="PackedScene" uid="uid://dn3dqas1yu2b2" path="res://house2.glb" id="2_6syyc"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_metfq"]
+
+[node name="StaticBody3D" type="StaticBody3D" unique_id=1283021926]
+script = ExtResource("1_metfq")
+
+[node name="house2" parent="." unique_id=206778694 instance=ExtResource("2_6syyc")]
+visible = false
+
+[node name="HOUSE" parent="." unique_id=1352723923 instance=ExtResource("1_hfkix")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2006674506]
+transform = Transform3D(4.847227, 0, 0, 0, 4.847227, 0, 0, 0, 4.847227, 0, 0, 0)
+shape = SubResource("BoxShape3D_metfq")

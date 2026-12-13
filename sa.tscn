@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://ds0omdd4wggeb"]
+
+[ext_resource type="PackedScene" uid="uid://v6vydkuhbkej" path="res://v.glb" id="1_8j74y"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_iy4qt"]
+
+[node name="StaticBody3D" type="StaticBody3D" unique_id=1843297071]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1430707528]
+shape = SubResource("BoxShape3D_iy4qt")
+
+[node name="v" parent="CollisionShape3D" unique_id=351124911 instance=ExtResource("1_8j74y")]

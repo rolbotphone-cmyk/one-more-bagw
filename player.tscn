@@ -1,0 +1,144 @@
+[gd_scene format=3 uid="uid://e35i4a8ahshk"]
+
+[ext_resource type="Script" uid="uid://77n54gyn1027" path="res://player.gd" id="1_4flbx"]
+[ext_resource type="Script" uid="uid://b22khcdmd6rrt" path="res://e.gd" id="2_i3pqv"]
+[ext_resource type="Script" uid="uid://bw1ujujax6m6q" path="res://label.gd" id="2_onrkg"]
+[ext_resource type="Texture2D" uid="uid://d1l7bwmxiqr8v" path="res://bob;.png" id="4_2hs0m"]
+[ext_resource type="Script" uid="uid://doqcybrigndq6" path="res://e1.gd" id="4_hqtel"]
+[ext_resource type="Script" uid="uid://bgidvr5dpptgi" path="res://text.gd" id="5_sweqy"]
+[ext_resource type="Texture2D" uid="uid://di8hrds4slhna" path="res://props/telephone.png" id="7_1jxqw"]
+[ext_resource type="AudioStream" uid="uid://c4vkkrprkuj76" path="res://props/te.wav" id="8_b26j0"]
+[ext_resource type="Script" uid="uid://cbr1er8wseg28" path="res://audio_stream_player.gd" id="9_b26j0"]
+[ext_resource type="AudioStream" uid="uid://bq0wkvfjnd44q" path="res://props/def.wav" id="9_n7ghd"]
+[ext_resource type="AudioStream" uid="uid://cxd7n2g588mg6" path="res://props/ref.wav" id="10_nvl01"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_s1fef"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_s1fef"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_onrkg"]
+size = Vector3(1, 1, 1.4385986)
+
+[sub_resource type="Animation" id="Animation_1jxqw"]
+length = 0.001
+tracks/0/type = "position_3d"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite3D")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0, 1, 0, -0.4516652, -0.41183674)
+
+[sub_resource type="Animation" id="Animation_dw050"]
+resource_name = "tele"
+tracks/0/type = "position_3d"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite3D")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0.033333335, 1, 0, -0.78562975, -0.41183674, 0.96666664, 1, 0, -0.32722786, -0.41183674)
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_b26j0"]
+_data = {
+&"RESET": SubResource("Animation_1jxqw"),
+&"tele": SubResource("Animation_dw050")
+}
+
+[sub_resource type="AudioStreamPlaylist" id="AudioStreamPlaylist_n7ghd"]
+stream_count = 3
+stream_0 = ExtResource("8_b26j0")
+stream_1 = ExtResource("9_n7ghd")
+stream_2 = ExtResource("10_nvl01")
+
+[node name="CharacterBody3D" type="CharacterBody3D" unique_id=607930029 groups=["player"]]
+script = ExtResource("1_4flbx")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=321395581]
+shape = SubResource("CapsuleShape3D_s1fef")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1993046110]
+mesh = SubResource("CapsuleMesh_s1fef")
+
+[node name="Node3D" type="Node3D" parent="." unique_id=1636965974]
+
+[node name="Camera3D" type="Camera3D" parent="Node3D" unique_id=248559026]
+
+[node name="Area3D" type="Area3D" parent="Node3D" unique_id=2005964780]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.4741745, 0, 0, 0)
+collision_layer = 2
+collision_mask = 2
+script = ExtResource("2_i3pqv")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Node3D/Area3D" unique_id=1496142952]
+transform = Transform3D(0.12836564, 0, 0, 0, 0.12836564, 0, 0, 0, 1, 0, 0, -0.6773071)
+shape = SubResource("BoxShape3D_onrkg")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1806897574]
+
+[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer" unique_id=1536116894]
+visible = false
+modulate = Color(1, 1, 1, 0.31764707)
+position = Vector2(163.00002, 157.37498)
+scale = Vector2(0.8564104, 0.20070413)
+texture = ExtResource("4_2hs0m")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer" unique_id=1782965542]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -12.0
+offset_top = 46.0
+offset_right = 28.0
+offset_bottom = 86.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="text" type="Label" parent="CanvasLayer/VBoxContainer" unique_id=1568264810]
+visible = false
+modulate = Color(0.8732984, 0.8732984, 0.8732984, 1)
+layout_mode = 2
+text = "1"
+horizontal_alignment = 1
+vertical_alignment = 1
+resize_font_to_fit = true
+maximum_font_size = 20
+script = ExtResource("5_sweqy")
+
+[node name="Label" type="Label" parent="CanvasLayer" unique_id=723409955]
+offset_right = 40.0
+offset_bottom = 23.0
+script = ExtResource("2_onrkg")
+
+[node name="e" type="Label" parent="CanvasLayer" unique_id=47138982]
+offset_left = 150.0
+offset_top = 79.0
+offset_right = 244.0
+offset_bottom = 102.0
+size_flags_horizontal = 4
+text = "E to interact"
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("4_hqtel")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1058735307]
+libraries/ = SubResource("AnimationLibrary_b26j0")
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=233998568]
+transform = Transform3D(-0.30000007, -1.1042434e-08, -2.3788894e-08, 0, 0.27211314, -0.12631075, 2.622684e-08, -0.12631072, -0.27211323, 0, -0.4516652, -0.41183674)
+visible = false
+texture_filter = 2
+texture = ExtResource("7_1jxqw")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=378176141]
+stream = SubResource("AudioStreamPlaylist_n7ghd")
+volume_db = -10.0
+autoplay = true
+script = ExtResource("9_b26j0")
+
+[connection signal="area_entered" from="Node3D/Area3D" to="Node3D/Area3D" method="_on_area_entered"]
+[connection signal="area_exited" from="Node3D/Area3D" to="Node3D/Area3D" method="_on_area_exited"]
+[connection signal="finished" from="AudioStreamPlayer" to="AudioStreamPlayer" method="_on_finished"]

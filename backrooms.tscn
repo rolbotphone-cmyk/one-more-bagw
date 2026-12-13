@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://cdkutxr2pjt81"]
+
+[ext_resource type="Script" uid="uid://dal13jl3e14su" path="res://backrooms.gd" id="1_bx0ca"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_g6uxr"]
+
+[node name="backrooms" type="Area3D" unique_id=886881156]
+transform = Transform3D(2.6388483, 0, 0, 0, 1, 0, 0, 0, 2.6388483, 0, 0, 0)
+script = ExtResource("1_bx0ca")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=657442878]
+shape = SubResource("BoxShape3D_g6uxr")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="area_exited" from="." to="." method="_on_area_exited"]

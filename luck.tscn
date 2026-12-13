@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://8wtigt1gj06c"]
+
+[ext_resource type="PackedScene" uid="uid://b352lfermysbp" path="res://lkuck.glb" id="1_d4r01"]
+[ext_resource type="Script" uid="uid://dal13jl3e14su" path="res://backrooms.gd" id="2_kj6r8"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_kj6r8"]
+size = Vector3(1.9360046, 2.0236816, 1.9638062)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_d4r01"]
+size = Vector3(2.0995483, 1, 1.9389954)
+
+[node name="StaticBody3D" type="StaticBody3D" unique_id=1760826917]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=156190906]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.042617798, 0.8795166, -0.016204834)
+shape = SubResource("BoxShape3D_kj6r8")
+
+[node name="lkuck" parent="." unique_id=1576122640 instance=ExtResource("1_d4r01")]
+
+[node name="Area3D" type="Area3D" parent="." unique_id=225359516]
+collision_layer = 2
+collision_mask = 2
+script = ExtResource("2_kj6r8")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1917473294]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.10848999, 0, -0.06610966)
+shape = SubResource("BoxShape3D_d4r01")
+
+[connection signal="area_entered" from="Area3D" to="Area3D" method="_on_area_entered"]
+[connection signal="area_exited" from="Area3D" to="Area3D" method="_on_area_exited"]

@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://cy3xxaikeqd6d"]
+
+[ext_resource type="Script" uid="uid://b2mlfqxuomx74" path="res://bag2.gd" id="1_fmpej"]
+[ext_resource type="PackedScene" uid="uid://buf6crxtru6g3" path="res://bag.glb" id="2_pu7g4"]
+[ext_resource type="PackedScene" uid="uid://dyt2u2sai81sd" path="res://animation/ghost.glb" id="3_pu7g4"]
+[ext_resource type="Script" uid="uid://cbsvl1tg5vxpc" path="res://animation/ghost.gd" id="4_hkpus"]
+[ext_resource type="AudioStream" uid="uid://6p3c1yh47ab6" path="res://Record (online-voice-recorder (mp3cut.net).mp3" id="5_a4yae"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_s1fef"]
+
+[node name="Area3D" type="Area3D" unique_id=334121199]
+collision_layer = 2
+collision_mask = 2
+script = ExtResource("1_fmpej")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1013376824]
+shape = SubResource("BoxShape3D_s1fef")
+
+[node name="bag" parent="." unique_id=471491005 instance=ExtResource("2_pu7g4")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
+
+[node name="ghost" parent="." unique_id=369801465 instance=ExtResource("3_pu7g4")]
+transform = Transform3D(-0.5, 0, -4.371139e-08, 0, 0.5, 0, 4.371139e-08, 0, -0.5, 0, 0.78900224, 0)
+visible = false
+script = ExtResource("4_hkpus")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1705300229]
+stream = ExtResource("5_a4yae")
+volume_db = 10.303
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="area_exited" from="." to="." method="_on_area_exited"]
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]

@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://cxt2d01u723jt"]
+
+[ext_resource type="PackedScene" uid="uid://jvci2h5tbdpu" path="res://tree.glb" id="1_8ljxv"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_nnvrw"]
+size = Vector3(0.50805664, 4.428711, 0.56448364)
+
+[node name="StaticBody3D" type="StaticBody3D" unique_id=1369889449]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=910950265]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.027954102, 0.93115234, 0.0040130615)
+shape = SubResource("BoxShape3D_nnvrw")
+
+[node name="tree" parent="." unique_id=1149392836 instance=ExtResource("1_8ljxv")]

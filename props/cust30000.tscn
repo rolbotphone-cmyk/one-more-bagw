@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://damgkyi6jxpko"]
+
+[ext_resource type="Texture2D" uid="uid://ishavsf47k4n" path="res://cust3000.png" id="1_end00"]
+
+[node name="Sprite3D" type="Sprite3D" unique_id=1858303482]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, 1.4248931, 0)
+billboard = 2
+texture_filter = 0
+texture = ExtResource("1_end00")

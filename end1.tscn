@@ -1,0 +1,67 @@
+[gd_scene format=3 uid="uid://bwdfdn4cd4dli"]
+
+[ext_resource type="Script" uid="uid://b8x5pxs7i7mj6" path="res://end_1.gd" id="1_2v0hs"]
+[ext_resource type="FontFile" uid="uid://co7t5gej2rplp" path="res://text/PublicPixel.otf" id="1_aqitk"]
+[ext_resource type="Texture2D" uid="uid://bgxbeyl8f46yo" path="res://newspapers2.png" id="2_2v0hs"]
+[ext_resource type="AudioStream" uid="uid://dg7uajt42257" path="res://props/fre.wav" id="4_wnprj"]
+[ext_resource type="Script" uid="uid://cbr1er8wseg28" path="res://audio_stream_player.gd" id="5_jxpyd"]
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_wnprj"]
+
+[node name="Node2D" type="Node2D" unique_id=721071457]
+script = ExtResource("1_2v0hs")
+
+[node name="Label" type="Label" parent="." unique_id=2071847873]
+modulate = Color(0, 0, 0, 1)
+z_index = 2
+offset_left = 105.437515
+offset_top = 82.178345
+offset_right = 229.43752
+offset_bottom = 145.17834
+scale = Vector2(1.4182429, 1.7988378)
+theme_override_fonts/font = ExtResource("1_aqitk")
+theme_override_font_sizes/font_size = 2
+text = "A bear named 10 killed her 11-year-old son!
+all the evidence points to her.
+The witness who also happens to be the person
+who discovered the evidence is a player."
+
+[node name="Button" type="Button" parent="." unique_id=1829696223]
+z_index = 2
+offset_left = 106.437515
+offset_top = 130.17834
+offset_right = 177.43752
+offset_bottom = 144.17834
+theme_override_fonts/font = ExtResource("1_aqitk")
+theme_override_font_sizes/font_size = 4
+text = "play again"
+
+[node name="Button2" type="Button" parent="." unique_id=549298477]
+z_index = 2
+offset_left = 106.437515
+offset_top = 154.17834
+offset_right = 177.43752
+offset_bottom = 168.17834
+theme_override_fonts/font = ExtResource("1_aqitk")
+theme_override_font_sizes/font_size = 4
+text = "quit"
+
+[node name="Newspapers2" type="Sprite2D" parent="." unique_id=1942745588]
+z_index = 1
+position = Vector2(169.43752, 91.17834)
+scale = Vector2(0.6202608, 0.6202608)
+texture = ExtResource("2_2v0hs")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=545638391]
+modulate = Color(0.30957413, 0.20339161, 1.6845763e-07, 1)
+offset_right = 40.0
+offset_bottom = 40.0
+scale = Vector2(8.041436, 4.560348)
+mouse_filter = 2
+texture = SubResource("CanvasTexture_wnprj")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=991128673]
+stream = ExtResource("4_wnprj")
+volume_db = -10.0
+autoplay = true
+script = ExtResource("5_jxpyd")
